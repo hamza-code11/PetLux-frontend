@@ -1,7 +1,7 @@
 // services/pet-type.service.ts
 
 import axiosInstance from '@/lib/axios'; // Aapka axios instance
-import { PetType, PaginatedResponse, PublicPetType } from '@/types/petType';
+import { PetType, PaginatedResponse, PublicPetType } from '@/types/pettype';
 
 export interface CreatePetTypePayload {
   name: string;
