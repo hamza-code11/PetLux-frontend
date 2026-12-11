@@ -157,7 +157,7 @@ export default function ShopByPet() {
                           src={p.image_url}
                           alt={p.name}
                           fill
-                          unoptimized
+                          // unoptimized
                           sizes="(max-width: 400px) 100vw, (max-width: 1024px) 50vw, 25vw"
                           className={styles.image}
                         />
