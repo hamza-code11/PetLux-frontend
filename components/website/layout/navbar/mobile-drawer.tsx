@@ -61,7 +61,7 @@ export default function MobileDrawer({
       <div className={`${styles.overlay} ${open ? styles.overlayOpen : ""}`} onClick={onClose} aria-hidden />
       <aside id="mobile-drawer" className={`${styles.drawer} ${open ? styles.drawerOpen : ""}`} aria-label="Mobile navigation">
         <div className={styles.header}>
-          <Link href="/" className={styles.logo} onClick={onClose}>PetLux</Link>
+          <Link href="/" className={styles.logo} onClick={onClose}>Pawnectra</Link>
           <button type="button" className={styles.iconButton} aria-label="Close menu" onClick={onClose}>
             <CloseIcon />
           </button>

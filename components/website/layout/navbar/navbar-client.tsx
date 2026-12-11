@@ -129,7 +129,7 @@
 //         </button>
 
 //         <Link href="/" className={styles.logo}>
-//           <Image src="/logo/logo.png" alt="PetLux Logo" width={140} height={40} priority className={styles.logoImage} />
+//           <Image src="/logo/logo.png" alt="Pawnectra Logo" width={140} height={40} priority className={styles.logoImage} />
 //         </Link>
 
 //         <ul className={styles.menu}>
@@ -370,7 +370,7 @@ export default function NavbarClient() {
         </button>
 
         <Link href="/" className={styles.logo}>
-          <Image src="/logo/logo.png" alt="PetLux Logo" width={140} height={40} priority className={styles.logoImage} />
+          <Image src="/logo/logo.png" alt="Pawnectra Logo" width={140} height={40} priority className={styles.logoImage} />
         </Link>
 
         <ul className={styles.menu}>

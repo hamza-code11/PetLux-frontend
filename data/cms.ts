@@ -1,7 +1,7 @@
 // import { HeroSection, PetToysSection, BannerSection, FoodSection, WhyChooseSection, AboutSection } from "@/types/cms";
 
 // export const HERO_SECTION_DATA: HeroSection = {
-//   title: "Welcome to PetLux",
+//   title: "Welcome to Pawnectra",
 //   subtitle: "Premium Pet Care Products",
 //   buttonText: "Shop Now",
 //   buttonLink: "/shop",
@@ -31,7 +31,7 @@
 // };
 
 // export const ABOUT_SECTION_DATA: AboutSection = {
-//   title: "About PetLux",
+//   title: "About Pawnectra",
 //   content: "We are dedicated to providing the best for your pets.",
 //   image: "https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba",
 // };

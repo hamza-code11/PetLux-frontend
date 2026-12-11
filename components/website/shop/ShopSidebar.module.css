@@ -24,6 +24,11 @@
   gap: 12px;
 }
 
+.loadingText {
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+}
+
 .filterLabel {
   display: flex;
   align-items: center;
@@ -40,6 +45,7 @@
 
 .filterCheckbox {
   appearance: none;
+  flex-shrink: 0;
   width: 18px;
   height: 18px;
   border: 1px solid var(--color-gray-300);
@@ -65,7 +71,96 @@
   font-weight: bold;
 }
 
-/* ---------- Accordion Categories Styles ---------- */
+/* ---------- Collapsible Sections (Categories / Subcategories) ---------- */
+.collapseHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  text-align: left;
+  color: var(--color-foreground);
+}
+
+.collapseTitleWrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.filterTitleInline {
+  font-size: var(--text-base);
+  font-weight: var(--font-semibold);
+  color: var(--color-foreground);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--color-foreground);
+  color: var(--color-background);
+  font-size: 11px;
+  font-weight: var(--font-bold);
+  line-height: 1;
+}
+
+.chevron {
+  flex-shrink: 0;
+  transition: transform 0.3s ease;
+  color: var(--color-muted);
+}
+
+.chevronOpen {
+  transform: rotate(180deg);
+}
+
+.collapseBody {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s ease-out;
+}
+
+.collapseBody.open {
+  grid-template-rows: 1fr;
+}
+
+.collapseInner {
+  overflow: hidden;
+  min-height: 0;
+  visibility: hidden;
+  transition: visibility 0.3s;
+}
+
+.collapseBody.open .collapseInner {
+  visibility: visible;
+}
+
+.scrollList {
+  max-height: 240px;
+  overflow-y: auto;
+  padding-top: 16px;
+  padding-right: 4px;
+}
+
+.scrollList::-webkit-scrollbar {
+  width: 4px;
+}
+
+.scrollList::-webkit-scrollbar-thumb {
+  background: var(--color-gray-300);
+  border-radius: 4px;
+}
+
+/* ---------- Accordion Categories Styles (purane, agar kahin use ho rahe hon) ---------- */
 .accordionList {
   display: flex;
   flex-direction: column;
@@ -96,11 +191,6 @@
 .accordionHeader:hover,
 .accordionHeader.active {
   color: var(--color-yellow-dark);
-}
-
-.chevron {
-  transition: transform 0.3s ease;
-  color: var(--color-muted);
 }
 
 .accordionHeader.active .chevron {
@@ -269,18 +359,10 @@
   }
 }
 
-
-
-
 .filterLabel.active {
   color: var(--color-foreground);
   font-weight: var(--font-bold);
 }
-
-
-
-
-
 
 .resetBtn {
   width: 100%;
@@ -304,4 +386,3 @@
 :global(.dark) .resetBtn:hover {
   background: var(--color-gray-800);
 }
-

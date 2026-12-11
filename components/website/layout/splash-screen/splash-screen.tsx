@@ -66,7 +66,7 @@ const FLOATERS: FloatItem[] = [
   { type: "bone", left: "93%", size: 36, delay: 3, duration: 8.2, tone: "accent" },
 ];
 
-const BRAND = ["P", "e", "t", "L", "u", "x"];
+const BRAND = ["P", "a", "w", "n", "e", "c", "t", "r", "a"]; 
 
 export default function SplashScreen() {
   const isFetching = useIsFetching();
@@ -122,7 +122,7 @@ export default function SplashScreen() {
     <div
       className={`${styles.splash} ${ready ? styles.hide : ""}`}
       role="status"
-      aria-label="Loading PetLux"
+      aria-label="Loading Pawnectra"
     >
       {/* Soft glow */}
       <div className={styles.glow} />

@@ -84,7 +84,7 @@ export default function CheckoutForm({ onSubmit }: Props) {
         toast.success("Order placed successfully!");
         
         if (typeof window !== "undefined") {
-          localStorage.removeItem("petlux_cart"); 
+          localStorage.removeItem("Pawnectra_cart"); 
           window.dispatchEvent(new CustomEvent('cart:updated', { detail: [] }));
         }
 

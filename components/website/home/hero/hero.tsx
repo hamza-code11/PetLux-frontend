@@ -65,7 +65,7 @@
 //               >
 //                 <Image
 //                   src={pet.image}
-//                   alt={`${pet.label} products at PetLux`}
+//                   alt={`${pet.label} products at Pawnectra`}
 //                   fill
 //                   priority
 //                   sizes="(max-width: 1024px) 100vw, 1200px"
@@ -399,7 +399,7 @@ export default function Hero() {
       {heroImage && (
         <Image
           src={heroImage}
-          alt="PetLux premium pet food"
+          alt="Pawnectra premium pet food"
           width={1197}
           height={646}
           priority

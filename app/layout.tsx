@@ -8,11 +8,11 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "PetLux | Premium Pet Food & Supplies",
-    template: "%s | PetLux",
+    default: "Pawnectra | Premium Pet Food & Supplies",
+    template: "%s | Pawnectra",
   },
   description:
-    "Discover premium pet food, treats, accessories and essentials for your beloved pets at PetLux.",
+    "Discover premium pet food, treats, accessories and essentials for your beloved pets at Pawnectra.",
 };
 
 export default function RootLayout({
@@ -30,7 +30,7 @@ export default function RootLayout({
       <head>
         {/* F5 par Theme Blinking / Flash rokne ke liye (No FOUC) */}
         <Script
-          id="petlux-theme"
+          id="Pawnectra-theme"
           strategy="beforeInteractive"
           dangerouslySetInnerHTML={{
             __html: `

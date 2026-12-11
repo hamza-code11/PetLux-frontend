@@ -72,7 +72,7 @@ export default function RegisterForm() {
       },
       {
         onSuccess: () => {
-          toast.success("Registration successful! Welcome to PetLux.");
+          toast.success("Registration successful! Welcome to Pawnectra.");
           // Redirect yahan handle karein
           router.push('/'); 
           router.refresh();
@@ -106,7 +106,7 @@ export default function RegisterForm() {
         <div className={styles.formWrapper}>
           <div className={styles.logoWrapper}>
             <Link href="/">
-              <Image src="/logo/logo.png" alt="PetLux Logo" width={120} height={40} className={styles.logoImage} priority />
+              <Image src="/logo/logo.png" alt="Pawnectra Logo" width={120} height={40} className={styles.logoImage} priority />
             </Link>
           </div>
 
@@ -253,7 +253,7 @@ export default function RegisterForm() {
         <div className={styles.imageOverlay} />
         <div className={styles.imageContent}>
           <span className={styles.badge}>Premium Pet Care</span>
-          <h2 className={styles.imageTitle}>Join <span className={styles.accent}>PetLux</span> Today</h2>
+          <h2 className={styles.imageTitle}>Join <span className={styles.accent}>Pawnectra</span> Today</h2>
           <p className={styles.imageText}>Create your free account and give your pets the nutrition they deserve.</p>
 
           <ul className={styles.benefitList}>

@@ -48,10 +48,10 @@ export default function Footer() {
       <div className={styles.footerContent}>
         {/* Brand */}
         <div className={styles.about}>
-          <Link href="/" className={styles.logo} aria-label="PetLux home">
+          <Link href="/" className={styles.logo} aria-label="Pawnectra home">
             <Image
               src="/logo/logo.png"
-              alt="PetLux"
+              alt="Pawnectra"
               width={240}
               height={48}
               className={styles.logoImg}
@@ -103,7 +103,7 @@ export default function Footer() {
         </div>
 
         <div className={styles.column}>
-          <h3>About PetLux</h3>
+          <h3>About Pawnectra</h3>
           <Link href="/about">Our Story</Link>
           <Link href="/privacy-policy">Privacy Policy</Link>
           <Link href="/terms">Terms & Conditions</Link>
@@ -186,7 +186,7 @@ export default function Footer() {
       </div>
 
       <div className={styles.bottom}>
-        <span>© {new Date().getFullYear()} PetLux. All rights reserved.</span>
+        <span>© {new Date().getFullYear()} Pawnectra. All rights reserved.</span>
         <span>Made with care for pets everywhere.</span>
       </div>
     </footer>

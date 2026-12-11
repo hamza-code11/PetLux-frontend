@@ -58,7 +58,7 @@ export default function AdminSidebar({ isOpen, onClose }: SidebarProps) {
           <Link href="/admin" className={styles.logo}>
             <Image
               src="/logo/logo.png"
-              alt="PetLux"
+              alt="Pawnectra"
               width={120}
               height={40}
               className={styles.logoImage}

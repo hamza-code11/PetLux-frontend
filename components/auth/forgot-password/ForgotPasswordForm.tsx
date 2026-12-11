@@ -117,7 +117,7 @@ export default function ForgotPasswordForm() {
     <div className={styles.card}>
       <div className={styles.logoWrapper}>
         <Link href="/">
-          <Image src="/logo/logo.png" alt="PetLux Logo" width={120} height={40} priority />
+          <Image src="/logo/logo.png" alt="Pawnectra Logo" width={120} height={40} priority />
         </Link>
       </div>
 
@@ -140,7 +140,7 @@ export default function ForgotPasswordForm() {
             <input
               type="email"
               className={styles.input}
-              placeholder="admin@petlux.com"
+              placeholder="Enter Email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required

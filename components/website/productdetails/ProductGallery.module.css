@@ -1,26 +1,42 @@
 .gallery {
   display: flex;
-  gap: 16px; /* Main image aur thumbnails ke beech space */
+  align-items: flex-start;
+  gap: 16px;
 }
 
 /* Left Side: Vertical Thumbnails */
 .thumbnails {
   display: flex;
-  flex-direction: column; /* Vertical layout */
+  flex-direction: column;
   gap: 12px;
-  width: 80px; /* Thumbnails ki width fix ki */
+  width: 80px;
   flex-shrink: 0;
+  max-height: 480px; /* main image ki height ke barabar */
+  overflow-y: auto;  /* zyada thumbnails par andar scroll */
+  padding: 2px;      /* active border kat na jaye */
+  scrollbar-width: thin;
+}
+
+.thumbnails::-webkit-scrollbar {
+  width: 4px;
+}
+
+.thumbnails::-webkit-scrollbar-thumb {
+  background: var(--color-gray-300);
+  border-radius: 4px;
 }
 
 .thumbBtn {
   position: relative;
   width: 100%;
   aspect-ratio: 1 / 1;
+  flex-shrink: 0; /* scroll me thumbnails pichkein na */
   border-radius: var(--radius-md);
   overflow: hidden;
   border: 2px solid transparent;
   background-color: var(--color-surface);
   cursor: pointer;
+  padding: 0;
   transition: border-color 0.2s ease;
 }
 
@@ -29,42 +45,47 @@
 }
 
 .thumbImage {
-  object-fit: cover;
+  object-fit: contain; /* cover -> contain */
 }
 
-/* Right Side: Main Image (Height Kam ki) */
+/* Right Side: Main Image */
 .mainImageWrapper {
   position: relative;
+  flex: 1;
+  min-width: 0;
   width: 100%;
-  /* Height kam karne ke liye aspect-ratio 1/1 (Square) kar diya */
-  aspect-ratio: 1 / 1; 
+  aspect-ratio: 1 / 1;
+  max-height: 480px;
   border-radius: var(--radius-xl);
   background-color: var(--color-surface);
   overflow: hidden;
-  /* Agar aur kam karni ho toh max-height de sakte hain */
-  max-height: 480px; 
 }
 
 .mainImage {
-  object-fit: cover;
+  object-fit: contain; /* cover -> contain: puri image show hogi */
 }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 900px) {
   .gallery {
-    flex-direction: column-reverse; /* Mobile par thumbnails neeche chale jayenge */
+    flex-direction: column-reverse;
+    align-items: stretch;
   }
 
   .thumbnails {
-    flex-direction: row; /* Mobile par thumbnails horizontal ho jayenge */
+    flex-direction: row;
     width: 100%;
-    overflow-x: auto; /* Scrollable */
-    padding-bottom: 8px;
+    max-height: none;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 2px 2px 8px;
   }
 
   .thumbBtn {
-    width: 70px; /* Mobile par thumbnail size */
-    flex-shrink: 0;
+    width: 70px;
+  }
+
+  .mainImageWrapper {
+    flex: none;
   }
 }
-

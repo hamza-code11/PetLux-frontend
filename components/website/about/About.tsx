@@ -72,7 +72,7 @@ export default function About() {
           {heroImage && (
             <Image
               src={heroImage}
-              alt="About PetLux"
+              alt="About Pawnectra"
               fill
               priority
               unoptimized
@@ -123,7 +123,7 @@ export default function About() {
           {missionImage && (
             <Image
               src={missionImage}
-              alt="PetLux mission"
+              alt="Pawnectra mission"
               fill
               unoptimized
               className={styles.imageCover}

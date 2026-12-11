@@ -1,7 +1,7 @@
 import LoginForm from "@/components/auth/login/LoginForm";
 
 export const metadata = {
-  title: "Login | PetLux Admin",
+  title: "Login | Pawnectra Admin",
 };
 
 export default function LoginPage() {

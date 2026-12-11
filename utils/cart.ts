@@ -1,8 +1,8 @@
 import { ShopProduct, ShopProductVariant } from '@/types/shop';
 import { CartItem, WishlistItem } from '@/types/cart';
 
-const CART_KEY = 'petlux_cart';
-const WISHLIST_KEY = 'petlux_wishlist';
+const CART_KEY = 'Pawnectra_cart';
+const WISHLIST_KEY = 'Pawnectra_wishlist';
 
 /* ---------- CART ---------- */
 

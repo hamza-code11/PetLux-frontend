@@ -15,8 +15,8 @@ export async function generateMetadata({ params }: Props) {
     : "Shop All Products";
   
   return {
-    title: `${title} | PetLux`,
-    description: `Browse ${title} products at PetLux.`,
+    title: `${title} | Pawnectra`,
+    description: `Browse ${title} products at Pawnectra.`,
   };
 }
 

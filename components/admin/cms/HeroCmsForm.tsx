@@ -12,7 +12,7 @@ import styles from "./hero-cms-form.module.css";
 
 const DEFAULT_CONTENT: HeroContent = {
   badge_text: "Healthy Food • Happy Pets",
-  title_line_one: "PetLux",
+  title_line_one: "Pawnectra",
   title_line_two: "Pet",
   title_highlight: "Foods",
   tagline:

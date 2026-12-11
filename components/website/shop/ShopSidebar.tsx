@@ -270,9 +270,236 @@
 
 
 
+// "use client";
+
+// import { useState, useMemo } from "react";
+// import { useRouter, useSearchParams } from "next/navigation";
+// import { useGetShopFilters } from "@/hooks/useShop";
+// import styles from "./ShopSidebar.module.css";
+
+// const PRICE_RANGES = [
+//   { label: "Under $20", min: "0", max: "20" },
+//   { label: "$20 - $50", min: "20", max: "50" },
+//   { label: "$50 - $100", min: "50", max: "100" },
+//   { label: "Over $100", min: "100", max: "99999" },
+// ];
+
+// interface Props {
+//   petTypeSlug?: string;
+//   categorySlug?: string;
+//   subcategorySlug?: string;
+// }
+
+// export default function ShopSidebar({ petTypeSlug, categorySlug, subcategorySlug }: Props) {
+//   const router = useRouter();
+//   const searchParams = useSearchParams();
+//   const [isOpen, setIsOpen] = useState(false);
+
+//   const { data: filtersData, isLoading } = useGetShopFilters({});
+
+//   // Effective values: query param pehle, warna path se
+//   const activePetType = searchParams.get("pet_type_slug") || petTypeSlug || "";
+//   const activeCategory = searchParams.get("category_slug") || categorySlug || "";
+//   const activeSubcategory = searchParams.get("subcategory_slug") || subcategorySlug || "";
+//   const minPrice = searchParams.get("min_price");
+//   const maxPrice = searchParams.get("max_price");
+
+//   const hasActiveFilters = !!(
+//     activePetType || activeCategory || activeSubcategory || minPrice || maxPrice
+//   );
+
+//   // Subcategories: agar category selected hai to sirf uski, warna sab
+//   const subcategories = useMemo(() => {
+//     const cats: any[] = filtersData?.categories || [];
+//     const source = activeCategory ? cats.filter((c) => c.slug === activeCategory) : cats;
+//     return source.flatMap((c) => c.children || []);
+//   }, [filtersData, activeCategory]);
+
+//   // Generic updater: sab current filters carry karta hai, sirf ek key badalta hai
+//   const updateFilters = (changes: Record<string, string | null>) => {
+//     const params = new URLSearchParams(searchParams.toString());
+
+//     // path wali values ko query mein le aao (kyunke hum /shop par ja rahe hain)
+//     if (activePetType) params.set("pet_type_slug", activePetType);
+//     if (activeCategory) params.set("category_slug", activeCategory);
+//     if (activeSubcategory) params.set("subcategory_slug", activeSubcategory);
+
+//     Object.entries(changes).forEach(([key, value]) => {
+//       if (value === null) params.delete(key);
+//       else params.set(key, value);
+//     });
+
+//     params.delete("page");
+//     const qs = params.toString();
+//     router.push(qs ? `/shop?${qs}` : "/shop");
+//   };
+
+//   const handlePetType = (slug: string, checked: boolean) =>
+//     updateFilters({ pet_type_slug: checked ? slug : null });
+
+//   const handleCategory = (slug: string, checked: boolean) =>
+//     updateFilters({ category_slug: checked ? slug : null });
+
+//   const handleSubcategory = (slug: string, checked: boolean) =>
+//     updateFilters({ subcategory_slug: checked ? slug : null });
+
+//   const handlePrice = (range: { min: string; max: string }, checked: boolean) =>
+//     updateFilters({
+//       min_price: checked ? range.min : null,
+//       max_price: checked ? range.max : null,
+//     });
+
+//   const handleResetFilters = () => {
+//     router.push("/shop");
+//     setIsOpen(false);
+//   };
+
+//   const filterContent = (
+//     <>
+//       {hasActiveFilters && (
+//         <button onClick={handleResetFilters} className={styles.resetBtn}>
+//           Reset All Filters
+//         </button>
+//       )}
+
+//       {/* Pet Types */}
+//       <div className={styles.filterGroup}>
+//         <h3 className={styles.filterTitle}>Pet Types</h3>
+//         <ul className={styles.filterList}>
+//           {isLoading ? (
+//             <li className={styles.loadingText}>Loading...</li>
+//           ) : !filtersData?.pet_types?.length ? (
+//             <li className={styles.loadingText}>No pet types available</li>
+//           ) : (
+//             filtersData.pet_types.map((item: any) => (
+//               <li key={item.id}>
+//                 <label className={styles.filterLabel}>
+//                   <input
+//                     type="checkbox"
+//                     className={styles.filterCheckbox}
+//                     checked={activePetType === item.slug}
+//                     onChange={(e) => handlePetType(item.slug, e.target.checked)}
+//                   />
+//                   {item.name}
+//                 </label>
+//               </li>
+//             ))
+//           )}
+//         </ul>
+//       </div>
+
+//       {/* Categories (alag) */}
+//       <div className={styles.filterGroup}>
+//         <h3 className={styles.filterTitle}>Categories</h3>
+//         <ul className={styles.filterList}>
+//           {isLoading ? (
+//             <li className={styles.loadingText}>Loading...</li>
+//           ) : !filtersData?.categories?.length ? (
+//             <li className={styles.loadingText}>No categories available</li>
+//           ) : (
+//             filtersData.categories.map((cat: any) => (
+//               <li key={cat.id}>
+//                 <label className={styles.filterLabel}>
+//                   <input
+//                     type="checkbox"
+//                     className={styles.filterCheckbox}
+//                     checked={activeCategory === cat.slug}
+//                     onChange={(e) => handleCategory(cat.slug, e.target.checked)}
+//                   />
+//                   {cat.name}
+//                 </label>
+//               </li>
+//             ))
+//           )}
+//         </ul>
+//       </div>
+
+//       {/* Subcategories (alag) */}
+//       <div className={styles.filterGroup}>
+//         <h3 className={styles.filterTitle}>Subcategories</h3>
+//         <ul className={styles.filterList}>
+//           {isLoading ? (
+//             <li className={styles.loadingText}>Loading...</li>
+//           ) : subcategories.length === 0 ? (
+//             <li className={styles.loadingText}>No subcategories available</li>
+//           ) : (
+//             subcategories.map((sub: any) => (
+//               <li key={sub.id}>
+//                 <label className={styles.filterLabel}>
+//                   <input
+//                     type="checkbox"
+//                     className={styles.filterCheckbox}
+//                     checked={activeSubcategory === sub.slug}
+//                     onChange={(e) => handleSubcategory(sub.slug, e.target.checked)}
+//                   />
+//                   {sub.name}
+//                 </label>
+//               </li>
+//             ))
+//           )}
+//         </ul>
+//       </div>
+
+//       {/* Price Range */}
+//       <div className={styles.filterGroup}>
+//         <h3 className={styles.filterTitle}>Price Range</h3>
+//         <ul className={styles.filterList}>
+//           {PRICE_RANGES.map((range) => (
+//             <li key={range.label}>
+//               <label className={styles.filterLabel}>
+//                 <input
+//                   type="checkbox"
+//                   className={styles.filterCheckbox}
+//                   checked={minPrice === range.min && maxPrice === range.max}
+//                   onChange={(e) => handlePrice(range, e.target.checked)}
+//                 />
+//                 {range.label}
+//               </label>
+//             </li>
+//           ))}
+//         </ul>
+//       </div>
+
+//       <button className={styles.applyBtn} onClick={() => setIsOpen(false)}>
+//         Apply Filters
+//       </button>
+//     </>
+//   );
+
+//   return (
+//     <>
+//       <div className={styles.mobileFilterBar}>
+//         <button className={styles.filterBtn} onClick={() => setIsOpen(true)}>Filters</button>
+//       </div>
+//       <aside className={styles.desktopSidebar}>{filterContent}</aside>
+//       <div
+//         className={`${styles.drawerOverlay} ${isOpen ? styles.open : ""}`}
+//         onClick={() => setIsOpen(false)}
+//       >
+//         <div className={styles.drawerContent} onClick={(e) => e.stopPropagation()}>
+//           <div className={styles.drawerHeader}>
+//             <h2>Filters</h2>
+//             <button className={styles.closeBtn} onClick={() => setIsOpen(false)}>X</button>
+//           </div>
+//           <div className={styles.drawerBody}>{filterContent}</div>
+//         </div>
+//       </div>
+//     </>
+//   );
+// }
+
+
+
+
+
+
+
+
+
+
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, type ReactNode } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useGetShopFilters } from "@/hooks/useShop";
 import styles from "./ShopSidebar.module.css";
@@ -290,10 +517,21 @@ interface Props {
   subcategorySlug?: string;
 }
 
+type SectionKey = "categories" | "subcategories";
+
 export default function ShopSidebar({ petTypeSlug, categorySlug, subcategorySlug }: Props) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [isOpen, setIsOpen] = useState(false);
+
+  // Collapse state: by default dono band
+  const [openSections, setOpenSections] = useState<Record<SectionKey, boolean>>({
+    categories: false,
+    subcategories: false,
+  });
+
+  const toggleSection = (key: SectionKey) =>
+    setOpenSections((prev) => ({ ...prev, [key]: !prev[key] }));
 
   const { data: filtersData, isLoading } = useGetShopFilters({});
 
@@ -308,11 +546,20 @@ export default function ShopSidebar({ petTypeSlug, categorySlug, subcategorySlug
     activePetType || activeCategory || activeSubcategory || minPrice || maxPrice
   );
 
-  // Subcategories: agar category selected hai to sirf uski, warna sab
+  // Subcategories: agar category selected hai to sirf uski, warna sab (duplicates hata kar)
   const subcategories = useMemo(() => {
     const cats: any[] = filtersData?.categories || [];
     const source = activeCategory ? cats.filter((c) => c.slug === activeCategory) : cats;
-    return source.flatMap((c) => c.children || []);
+
+    const seen = new Set<string>();
+    return source
+      .flatMap((c) => c.children || [])
+      .filter((sub: any) => {
+        const uniqueKey = String(sub.slug ?? sub.id);
+        if (seen.has(uniqueKey)) return false;
+        seen.add(uniqueKey);
+        return true;
+      });
   }, [filtersData, activeCategory]);
 
   // Generic updater: sab current filters carry karta hai, sirf ek key badalta hai
@@ -354,6 +601,48 @@ export default function ShopSidebar({ petTypeSlug, categorySlug, subcategorySlug
     setIsOpen(false);
   };
 
+  // Collapsible section helper (component nahi, sirf JSX return karta hai)
+  const renderCollapsible = (
+    key: SectionKey,
+    title: string,
+    activeCount: number,
+    children: ReactNode
+  ) => {
+    const open = openSections[key];
+    return (
+      <div className={styles.filterGroup}>
+        <button
+          type="button"
+          className={styles.collapseHeader}
+          onClick={() => toggleSection(key)}
+          aria-expanded={open}
+        >
+          <span className={styles.collapseTitleWrap}>
+            <span className={styles.filterTitleInline}>{title}</span>
+            {activeCount > 0 && <span className={styles.badge}>{activeCount}</span>}
+          </span>
+          <svg
+            className={`${styles.chevron} ${open ? styles.chevronOpen : ""}`}
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+          >
+            <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+
+        <div className={`${styles.collapseBody} ${open ? styles.open : ""}`}>
+          <div className={styles.collapseInner}>
+            <ul className={`${styles.filterList} ${styles.scrollList}`}>{children}</ul>
+          </div>
+        </div>
+      </div>
+    );
+  };
+
   const filterContent = (
     <>
       {hasActiveFilters && (
@@ -388,57 +677,57 @@ export default function ShopSidebar({ petTypeSlug, categorySlug, subcategorySlug
         </ul>
       </div>
 
-      {/* Categories (alag) */}
-      <div className={styles.filterGroup}>
-        <h3 className={styles.filterTitle}>Categories</h3>
-        <ul className={styles.filterList}>
-          {isLoading ? (
-            <li className={styles.loadingText}>Loading...</li>
-          ) : !filtersData?.categories?.length ? (
-            <li className={styles.loadingText}>No categories available</li>
-          ) : (
-            filtersData.categories.map((cat: any) => (
-              <li key={cat.id}>
-                <label className={styles.filterLabel}>
-                  <input
-                    type="checkbox"
-                    className={styles.filterCheckbox}
-                    checked={activeCategory === cat.slug}
-                    onChange={(e) => handleCategory(cat.slug, e.target.checked)}
-                  />
-                  {cat.name}
-                </label>
-              </li>
-            ))
-          )}
-        </ul>
-      </div>
+      {/* Categories (collapsible, default closed) */}
+      {renderCollapsible(
+        "categories",
+        "Categories",
+        activeCategory ? 1 : 0,
+        isLoading ? (
+          <li className={styles.loadingText}>Loading...</li>
+        ) : !filtersData?.categories?.length ? (
+          <li className={styles.loadingText}>No categories available</li>
+        ) : (
+          filtersData.categories.map((cat: any) => (
+            <li key={cat.slug || cat.id}>
+              <label className={styles.filterLabel}>
+                <input
+                  type="checkbox"
+                  className={styles.filterCheckbox}
+                  checked={activeCategory === cat.slug}
+                  onChange={(e) => handleCategory(cat.slug, e.target.checked)}
+                />
+                {cat.name}
+              </label>
+            </li>
+          ))
+        )
+      )}
 
-      {/* Subcategories (alag) */}
-      <div className={styles.filterGroup}>
-        <h3 className={styles.filterTitle}>Subcategories</h3>
-        <ul className={styles.filterList}>
-          {isLoading ? (
-            <li className={styles.loadingText}>Loading...</li>
-          ) : subcategories.length === 0 ? (
-            <li className={styles.loadingText}>No subcategories available</li>
-          ) : (
-            subcategories.map((sub: any) => (
-              <li key={sub.id}>
-                <label className={styles.filterLabel}>
-                  <input
-                    type="checkbox"
-                    className={styles.filterCheckbox}
-                    checked={activeSubcategory === sub.slug}
-                    onChange={(e) => handleSubcategory(sub.slug, e.target.checked)}
-                  />
-                  {sub.name}
-                </label>
-              </li>
-            ))
-          )}
-        </ul>
-      </div>
+      {/* Subcategories (collapsible, default closed) */}
+      {renderCollapsible(
+        "subcategories",
+        "Subcategories",
+        activeSubcategory ? 1 : 0,
+        isLoading ? (
+          <li className={styles.loadingText}>Loading...</li>
+        ) : subcategories.length === 0 ? (
+          <li className={styles.loadingText}>No subcategories available</li>
+        ) : (
+          subcategories.map((sub: any) => (
+            <li key={sub.slug || sub.id}>
+              <label className={styles.filterLabel}>
+                <input
+                  type="checkbox"
+                  className={styles.filterCheckbox}
+                  checked={activeSubcategory === sub.slug}
+                  onChange={(e) => handleSubcategory(sub.slug, e.target.checked)}
+                />
+                {sub.name}
+              </label>
+            </li>
+          ))
+        )
+      )}
 
       {/* Price Range */}
       <div className={styles.filterGroup}>
@@ -487,4 +776,6 @@ export default function ShopSidebar({ petTypeSlug, categorySlug, subcategorySlug
     </>
   );
 }
+
+
 

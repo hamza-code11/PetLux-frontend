@@ -28,7 +28,7 @@ export default function Banner() {
           >
             <Image
               src={imageUrl}
-              alt="PetLux Promotional Banner"
+              alt="Pawnectra Promotional Banner"
               fill
               priority
               sizes="100vw"
@@ -38,7 +38,7 @@ export default function Banner() {
         ) : (
           <Image
             src={imageUrl}
-            alt="PetLux Promotional Banner"
+            alt="Pawnectra Promotional Banner"
             fill
             priority
             sizes="100vw"
