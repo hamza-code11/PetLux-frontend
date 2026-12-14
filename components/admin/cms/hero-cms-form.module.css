@@ -1,48 +1,48 @@
 .form {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: var(--spacing-6);
   width: 100%;
 }
 
 .section {
-  padding: 22px;
-  border: 1px solid #e5e7eb;
-  border-radius: 12px;
-  background: #fff;
+  padding: var(--spacing-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-background);
 }
 
 .sectionTitle {
-  margin: 0 0 20px;
-  font-size: 18px;
-  font-weight: 700;
-  color: #171717;
+  margin: 0 0 var(--spacing-5);
+  font-size: var(--text-lg);
+  font-weight: var(--font-bold);
+  color: var(--color-foreground);
 }
 
 .label {
   display: block;
-  margin: 14px 0 7px;
-  font-size: 13px;
-  font-weight: 600;
-  color: #333;
+  margin: var(--spacing-3) 0 var(--spacing-2);
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
+  color: var(--color-foreground);
 }
 
 .input,
 .textarea {
   width: 100%;
-  padding: 12px 14px;
-  border: 1px solid #dcdcdc;
-  border-radius: 8px;
+  padding: var(--spacing-3) var(--spacing-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
   outline: none;
-  background: #fff;
-  color: #171717;
-  font-size: 14px;
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-size: var(--text-sm);
   font-family: inherit;
 }
 
 .input:focus,
 .textarea:focus {
-  border-color: #fecc10;
+  border-color: var(--color-yellow);
 }
 
 .textarea {
@@ -55,8 +55,8 @@
   max-width: 600px;
   height: 240px;
   overflow: hidden;
-  border-radius: 10px;
-  background: #f5f5f5;
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
 }
 
 .imagePreview {
@@ -66,17 +66,17 @@
 }
 
 .helpText {
-  margin-top: 8px;
-  color: #777;
-  font-size: 12px;
+  margin-top: var(--spacing-2);
+  color: var(--color-muted);
+  font-size: var(--text-xs);
 }
 
 .featureCard {
-  margin-top: 16px;
-  padding: 18px;
-  border: 1px solid #e5e5e5;
-  border-radius: 10px;
-  background: #fafafa;
+  margin-top: var(--spacing-4);
+  padding: var(--spacing-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
 }
 
 .featureHeader {
@@ -87,16 +87,16 @@
 
 .featureHeader h4 {
   margin: 0;
-  font-size: 15px;
-  font-weight: 700;
+  font-size: var(--text-base);
+  font-weight: var(--font-bold);
 }
 
 .iconName {
-  padding: 5px 10px;
-  border-radius: 20px;
-  background: #fff1b8;
-  color: #665000;
-  font-size: 12px;
+  padding: var(--spacing-1) var(--spacing-3);
+  border-radius: var(--radius-full);
+  background: var(--color-yellow-soft);
+  color: var(--color-gray-700);
+  font-size: var(--text-xs);
   text-transform: capitalize;
 }
 
@@ -106,13 +106,13 @@
 }
 
 .saveButton {
-  padding: 13px 24px;
+  padding: var(--spacing-3) var(--spacing-6);
   border: 0;
-  border-radius: 8px;
-  background: #fecc10;
-  color: #111;
-  font-size: 14px;
-  font-weight: 700;
+  border-radius: var(--radius-md);
+  background: var(--color-yellow);
+  color: var(--color-gray-900);
+  font-size: var(--text-sm);
+  font-weight: var(--font-bold);
   cursor: pointer;
 }
 
@@ -123,10 +123,10 @@
 
 .successMessage {
   color: #16803c;
-  font-size: 14px;
+  font-size: var(--text-sm);
 }
 
 .errorMessage {
   color: #dc2626;
-  font-size: 14px;
+  font-size: var(--text-sm);
 }

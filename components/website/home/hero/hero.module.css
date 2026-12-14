@@ -635,7 +635,7 @@
   aspect-ratio: 1667 / 826;
   container-type: inline-size;
   overflow: hidden;
-  font-family: var(--font-hero), system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: var(--font-sans);
   color: var(--ink);
   background: linear-gradient(180deg, #fefdfb 0%, #fbf7f1 60%, #f6efe4 100%);
 }

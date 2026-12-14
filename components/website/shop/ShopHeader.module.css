@@ -3,6 +3,7 @@
   background-color: var(--color-background);
   border-bottom: 1px solid var(--color-border);
   margin-bottom: 40px;
+  font-family: var(--font-display);
 }
 
 .inner {

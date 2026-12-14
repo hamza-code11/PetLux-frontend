@@ -13,7 +13,7 @@
   overflow: hidden;
   background: var(--color-background);
   color: var(--color-foreground);
-  font-family: var(--font-sans);
+  font-family: var(--font-display);
   opacity: 1;
   visibility: visible;
   transform: scale(1);

@@ -6,6 +6,10 @@ import { useCmsSection, CategoryContent } from "@/hooks/useCms";
 import { getImageUrl } from "@/lib/imageUrl";
 import styles from "./shop-by-category.module.css";
 
+// Har category card ka link: shop page + category pehle se selected
+const getCategoryHref = (slug: string) =>
+  `/shop?category_slug=${encodeURIComponent(slug)}`;
+
 export default function ShopByCategory() {
   const { data, isLoading } = useCmsSection<CategoryContent>("category_section");
   const c = data?.data?.content;
@@ -52,7 +56,7 @@ export default function ShopByCategory() {
           {/* Main (badi) card */}
           {main && (
             <Link
-              href={`/shop/${main.slug}`}
+              href={getCategoryHref(main.slug)}
               className={`${styles.card} ${styles.mainCard}`}
             >
               {main.image ? (
@@ -74,7 +78,11 @@ export default function ShopByCategory() {
 
           {/* Chhoti cards */}
           {smallCategories.map((cat, idx) => (
-            <Link key={idx} href={`/shop/${cat.slug}`} className={styles.card}>
+            <Link
+              key={cat.slug || idx}
+              href={getCategoryHref(cat.slug)}
+              className={styles.card}
+            >
               {cat.image ? (
                 <Image
                   src={getImageUrl(cat.image)}

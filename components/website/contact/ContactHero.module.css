@@ -3,6 +3,7 @@
   /* Outer wrapper se background aur border hata diya */
   padding-top: 24px;
   margin-bottom: 32px;
+  font-family: var(--font-display);
 }
 
 .container {

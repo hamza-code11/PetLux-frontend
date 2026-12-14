@@ -1,16 +1,15 @@
-
 .form {
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: var(--spacing-6);
   width: 100%;
 }
 
 .section {
   display: flex;
   flex-direction: column;
-  gap: 18px;
-  padding: 24px;
+  gap: var(--spacing-4);
+  padding: var(--spacing-6);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   background: var(--color-background);
@@ -18,11 +17,11 @@
 
 .sectionTitle {
   margin: 0;
-  padding-bottom: 14px;
+  padding-bottom: var(--spacing-3);
   border-bottom: 1px solid var(--color-border);
   color: var(--color-foreground);
-  font-size: 18px;
-  font-weight: 700;
+  font-size: var(--text-lg);
+  font-weight: var(--font-bold);
 }
 
 .sectionHeader,
@@ -30,30 +29,30 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--spacing-3);
 }
 
 .fieldGroup {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--spacing-2);
 }
 
 .label {
   color: var(--color-foreground);
-  font-size: 13px;
-  font-weight: 600;
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
 }
 
 .input,
 .textarea {
   width: 100%;
-  padding: 12px 14px;
+  padding: var(--spacing-3) var(--spacing-4);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   background: var(--color-background);
   color: var(--color-foreground);
-  font-size: 14px;
+  font-size: var(--text-sm);
   outline: none;
 }
 
@@ -88,8 +87,8 @@
 .itemCard {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  padding: 18px;
+  gap: var(--spacing-4);
+  padding: var(--spacing-4);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   background: var(--color-surface);
@@ -97,17 +96,17 @@
 
 .itemHeader strong {
   color: var(--color-foreground);
-  font-size: 14px;
+  font-size: var(--text-sm);
 }
 
 .addButton {
-  padding: 9px 14px;
+  padding: var(--spacing-2) var(--spacing-4);
   border: 1px dashed var(--color-border);
   border-radius: var(--radius-md);
   background: transparent;
   color: var(--color-foreground);
-  font-size: 13px;
-  font-weight: 600;
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
   cursor: pointer;
 }
 
@@ -117,32 +116,32 @@
 }
 
 .removeButton {
-  padding: 7px 12px;
+  padding: var(--spacing-2) var(--spacing-3);
   border: 1px solid #fecaca;
   border-radius: var(--radius-md);
   background: #fef2f2;
   color: #dc2626;
-  font-size: 12px;
-  font-weight: 600;
+  font-size: var(--text-xs);
+  font-weight: var(--font-semibold);
   cursor: pointer;
 }
 
 .footer {
   display: flex;
   justify-content: flex-end;
-  padding-top: 20px;
+  padding-top: var(--spacing-5);
   border-top: 1px solid var(--color-border);
 }
 
 .saveButton {
   min-width: 170px;
-  padding: 13px 22px;
+  padding: var(--spacing-3) var(--spacing-5);
   border: none;
   border-radius: var(--radius-md);
   background: var(--color-yellow);
-  color: #171717;
-  font-size: 14px;
-  font-weight: 700;
+  color: var(--color-gray-900);
+  font-size: var(--text-sm);
+  font-weight: var(--font-bold);
   cursor: pointer;
 }
 
@@ -153,19 +152,19 @@
 
 .successMessage {
   color: #16a34a;
-  font-size: 13px;
-  font-weight: 600;
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
 }
 
 .errorMessage {
   color: #dc2626;
-  font-size: 13px;
-  font-weight: 600;
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
 }
 
 @media (max-width: 640px) {
   .section {
-    padding: 16px;
+    padding: var(--spacing-4);
   }
 
   .sectionHeader {
@@ -180,5 +179,3 @@
     width: 100%;
   }
 }
-
-

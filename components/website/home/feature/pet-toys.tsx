@@ -6,6 +6,10 @@ import { useCmsSection, PetToysContent } from "@/hooks/useCms";
 import { getImageUrl } from "@/lib/imageUrl";
 import styles from "./pet-toys.module.css";
 
+// Category ka link hamesha query format me (/shop?category_slug=...)
+const getCategoryHref = (slug: string) =>
+  `/shop?category_slug=${encodeURIComponent(slug)}`;
+
 export default function PetToys() {
   const { data, isLoading } = useCmsSection<PetToysContent>("pet_toys");
   const c = data?.data?.content;
@@ -22,14 +26,18 @@ export default function PetToys() {
     );
   }
 
+  // Button ka link: pehli image ka slug (toys-clothes), warna /shop
+  const buttonSlug = c.images?.[0]?.slug;
+  const buttonHref = buttonSlug ? getCategoryHref(buttonSlug) : "/shop";
+
   return (
     <section className={styles.section}>
       <div className={styles.container}>
         <div className={styles.imageGrid}>
           {c.images.map((img, idx) => (
             <Link
-              key={idx}
-              href={`/shop/${img.slug}`}
+              key={`${img.slug}-${idx}`}
+              href={getCategoryHref(img.slug)}
               className={styles.imageItem}
               aria-label={img.slug}
             >
@@ -58,7 +66,7 @@ export default function PetToys() {
           </ul>
 
           <div className={styles.bottomSection}>
-            <Link href={c.button_link || "/shop"} className={styles.button}>
+            <Link href={buttonHref} className={styles.button}>
               {c.button_text || "SHOP"}
             </Link>
           </div>
@@ -67,3 +75,4 @@ export default function PetToys() {
     </section>
   );
 }
+

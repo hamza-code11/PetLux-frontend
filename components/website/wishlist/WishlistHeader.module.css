@@ -7,6 +7,7 @@
   border-radius: var(--radius-lg); /* Rounded corners list ki tarah */
   background: var(--color-surface);
   box-shadow: var(--shadow-sm);
+  font-family: var(--font-display);
 }
 
 .breadcrumbs {

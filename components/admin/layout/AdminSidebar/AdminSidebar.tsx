@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import { useTheme } from "@/app/providers/ThemeProvider";
 import { useLogout } from "@/hooks/useAuth"; // Logout hook
 import { useToast } from "@/components/ui/Toast/ToastContext"; // Toast hook
 import styles from "./AdminSidebar.module.css";
@@ -14,6 +15,7 @@ interface SidebarProps {
 }
 
 export default function AdminSidebar({ isOpen, onClose }: SidebarProps) {
+  const { theme } = useTheme();
   const pathname = usePathname();
   const { toast } = useToast();
   const { mutate: logout, isPending: isLoggingOut } = useLogout(); // Logout hook initialization
@@ -57,7 +59,11 @@ export default function AdminSidebar({ isOpen, onClose }: SidebarProps) {
         <div className={styles.logoWrapper}>
           <Link href="/admin" className={styles.logo}>
             <Image
-              src="/logo/logo.png"
+              src={
+              theme === "dark"
+                ? "/logo/logo-dark.png"
+                : "/logo/logo-light.png"
+            }
               alt="Pawnectra"
               width={120}
               height={40}
@@ -66,7 +72,7 @@ export default function AdminSidebar({ isOpen, onClose }: SidebarProps) {
             />
           </Link>
         </div>
-
+ 
         {/* Main Navigation */}
         <div className={styles.nav}>
 

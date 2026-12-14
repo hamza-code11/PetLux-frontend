@@ -1,6 +1,7 @@
 .page {
   background-color: var(--color-background);
   min-height: 85vh;
+  font-family: var(--font-display);
 }
 
 .container {

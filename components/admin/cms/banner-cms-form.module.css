@@ -1,20 +1,19 @@
-
 .form {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: var(--spacing-6);
   width: 100%;
 }
 
 .fieldGroup {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--spacing-2);
 }
 
 .label {
-  font-size: 14px;
-  font-weight: 600;
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
   color: var(--color-foreground);
 }
 
@@ -36,7 +35,7 @@
 
 .fileInput {
   width: 100%;
-  padding: 12px;
+  padding: var(--spacing-3);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   background: var(--color-background);
@@ -46,7 +45,7 @@
 .input {
   width: 100%;
   min-height: 46px;
-  padding: 12px 14px;
+  padding: var(--spacing-3) var(--spacing-4);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   background: var(--color-background);
@@ -62,26 +61,26 @@
 .helpText {
   margin: 0;
   color: var(--color-muted);
-  font-size: 12px;
+  font-size: var(--text-xs);
   line-height: 1.5;
 }
 
 .footer {
   display: flex;
   justify-content: flex-end;
-  padding-top: 18px;
+  padding-top: var(--spacing-4);
   border-top: 1px solid var(--color-border);
 }
 
 .saveButton {
   min-width: 150px;
-  padding: 13px 20px;
+  padding: var(--spacing-3) var(--spacing-5);
   border: none;
   border-radius: var(--radius-md);
   background: var(--color-yellow);
-  color: #171717;
-  font-size: 14px;
-  font-weight: 700;
+  color: var(--color-gray-900);
+  font-size: var(--text-sm);
+  font-weight: var(--font-bold);
   cursor: pointer;
 }
 
@@ -92,12 +91,12 @@
 
 .successMessage {
   color: #16a34a;
-  font-size: 13px;
+  font-size: var(--text-sm);
 }
 
 .errorMessage {
   color: #dc2626;
-  font-size: 13px;
+  font-size: var(--text-sm);
 }
 
 @media (max-width: 640px) {
@@ -113,4 +112,3 @@
     width: 100%;
   }
 }
-

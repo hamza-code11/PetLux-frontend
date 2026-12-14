@@ -1,5 +1,6 @@
 .tabsContainer {
   margin-bottom: 80px;
+  font-family: var(--font-display);
 }
 
 .tabsHeader {

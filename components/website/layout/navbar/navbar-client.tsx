@@ -29,7 +29,7 @@
 //   wishlistCount = 0,
 // }: NavbarClientProps) {
 //   const pathname = usePathname();
-  
+
 //   // 1. Mounted state (Hydration fix ke liye)
 //   const [mounted, setMounted] = useState(false);
 //   useEffect(() => {
@@ -239,9 +239,10 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image"; 
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Fragment, useEffect, useRef, useState } from "react";
+import { useTheme } from "@/app/providers/ThemeProvider";
 import { useCurrentUser } from "@/hooks/useAuth";
 import { useMenu } from "@/hooks/useMenu";
 import { useCart } from "@/hooks/useCart"; // Naya import
@@ -259,8 +260,9 @@ import MobileDrawer from "./mobile-drawer";
 import styles from "./navbar.module.css";
 
 export default function NavbarClient() {
+  const { theme } = useTheme();
   const pathname = usePathname();
-  
+
   const [mounted, setMounted] = useState(false);
   useEffect(() => {
     setMounted(true);
@@ -334,7 +336,7 @@ export default function NavbarClient() {
   }, [mobileOpen]);
 
   const petHref = (slug: string) => `/shop/${slug}`;
-  
+
   // Dynamic Counts (sirf mount hone ke baad show karein taaki hydration error na aaye)
   const displayCartCount = isCartMounted ? cartCount : 0;
   const displayWishlistCount = isWishlistMounted ? wishlist.length : 0;
@@ -370,12 +372,23 @@ export default function NavbarClient() {
         </button>
 
         <Link href="/" className={styles.logo}>
-          <Image src="/logo/logo.png" alt="Pawnectra Logo" width={140} height={40} priority className={styles.logoImage} />
+          <Image
+            src={
+              theme === "dark"
+                ? "/logo/logo-dark.png"
+                : "/logo/logo-light.png"
+            }
+            alt="Pawnectra Logo"
+            width={140}
+            height={40}
+            priority
+            className={styles.logoImage}
+          />
         </Link>
 
         <ul className={styles.menu}>
           <Fragment key="home">{renderSimpleLink("/", "Home")}</Fragment>
-          
+
           {isMenuLoading ? (
             <li className={styles.menuItem}>
               <span className={styles.menuLink}>Loading...</span>
@@ -386,15 +399,15 @@ export default function NavbarClient() {
               const hasCategories = p.categories && p.categories.length > 0;
 
               return (
-                <li 
-                  key={p.id} 
-                  className={styles.menuItem} 
+                <li
+                  key={p.id}
+                  className={styles.menuItem}
                   onMouseEnter={() => hasCategories ? openMega(p.id) : setActiveId(null)}
                 >
-                  <Link 
+                  <Link
                     href={petHref(p.slug)}
                     className={`${styles.menuLink} ${isActive ? styles.menuLinkActive : ""}`}
-                    aria-haspopup={hasCategories ? "true" : undefined} 
+                    aria-haspopup={hasCategories ? "true" : undefined}
                     aria-expanded={hasCategories ? isActive : undefined}
                   >
                     {p.name}
@@ -435,7 +448,7 @@ export default function NavbarClient() {
               );
             })
           )}
-          
+
           <Fragment key="shop">{renderSimpleLink("/shop", "Shop")}</Fragment>
           <Fragment key="about">{renderSimpleLink("/about", "About")}</Fragment>
         </ul>
@@ -472,7 +485,7 @@ export default function NavbarClient() {
         open={mobileOpen}
         cartCount={displayCartCount}
         wishlistCount={displayWishlistCount}
-        user={user} 
+        user={user}
         onClose={() => setMobileOpen(false)}
       />
     </header>

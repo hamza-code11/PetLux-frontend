@@ -1,8 +1,8 @@
 
 :root {
   /* Font Families */
-  --font-sans: Arial, Helvetica, sans-serif;
-  --font-display: Georgia, serif;
+  --font-sans: var(--font-jakarta), Arial, Helvetica, sans-serif;
+  --font-display: var(--font-jakarta), Arial, Helvetica, sans-serif;
 
   /* Font Sizes */
   /* Responsive Typography */

@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-
+import { useTheme } from "@/app/providers/ThemeProvider";
 import { useMenu } from "@/hooks/useMenu";
 import { STORE_INFO } from "@/lib/storeInfo";
 import styles from "./footer.module.css";
@@ -40,6 +40,7 @@ const socials = [
 ];
 
 export default function Footer() {
+  const { theme } = useTheme();
   // useMenu hook directly Menu API ("/menu") ko call karta hai
   const { data: menu = [], isLoading } = useMenu();
 
@@ -50,7 +51,11 @@ export default function Footer() {
         <div className={styles.about}>
           <Link href="/" className={styles.logo} aria-label="Pawnectra home">
             <Image
-              src="/logo/logo.png"
+              src={
+                theme === "dark"
+                  ? "/logo/logo-dark.png"
+                  : "/logo/logo-light.png"
+              }
               alt="Pawnectra"
               width={240}
               height={48}

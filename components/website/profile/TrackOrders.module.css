@@ -3,6 +3,7 @@
    ============================================================ */
 .pageHeader {
   margin-bottom: 20px;
+  font-family: var(--font-display);
 }
 
 .heading {

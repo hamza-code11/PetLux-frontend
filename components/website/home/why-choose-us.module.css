@@ -2,6 +2,7 @@
   width: 100%;
   background-color: var(--color-surface); /* Global background */
   padding: clamp(60px, 8vw, 100px) 0;
+  font-family: var(--font-display);
 }
 
 .inner {

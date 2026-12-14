@@ -253,17 +253,9 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { Plus_Jakarta_Sans } from "next/font/google";
 import { useCmsSection, type HeroContent } from "@/hooks/useCms";
 import { getImageUrl } from "@/lib/imageUrl";
 import styles from "./hero.module.css";
-
-const font = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-  variable: "--font-hero",
-  display: "swap",
-});
 
 const FEATURES = [
   { icon: "shield" },
@@ -374,7 +366,7 @@ export default function Hero() {
 
   return (
     <section
-      className={`${font.variable} ${styles.hero}`}
+      className={`${styles.hero}`}
       aria-labelledby="hero-title"
     >
       {/* Paw Symbol */}

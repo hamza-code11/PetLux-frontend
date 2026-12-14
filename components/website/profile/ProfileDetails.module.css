@@ -3,6 +3,7 @@
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   padding: 32px;
+  font-family: var(--font-display);
 }
 
 .cardHeader {
