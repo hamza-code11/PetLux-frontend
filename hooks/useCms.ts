@@ -58,6 +58,32 @@ export type AboutTeamMember = {
   image: string;
 };
 
+
+
+export type AboutStory = {
+  eyebrow: string;
+  title: string;
+  description_one: string;
+  description_two: string;
+};
+
+export type AboutValueItem = {
+  title: string;
+  description: string;
+};
+
+export type AboutValues = {
+  eyebrow: string;
+  title: string;
+  items: AboutValueItem[];
+};
+
+export type AboutCommitment = {
+  eyebrow: string;
+  title: string;
+  description: string;
+};
+
 export type AboutContent = {
   hero: {
     eyebrow: string;
@@ -73,6 +99,9 @@ export type AboutContent = {
     button_text: string;
     button_link: string;
   };
+  story: AboutStory;
+  values: AboutValues;
+  commitment: AboutCommitment;
   team: {
     eyebrow: string;
     title: string;

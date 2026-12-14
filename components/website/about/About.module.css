@@ -173,6 +173,7 @@
   max-width: 1440px;
   margin: 0 auto;
   padding: 0 clamp(16px, 4vw, 56px) clamp(80px, 10vw, 120px);
+  margin-top: 20px;
 }
 
 .teamHeader {
@@ -280,6 +281,153 @@
 
   .teamGrid {
     grid-template-columns: 1fr;
+  }
+}
+
+
+
+
+
+/* =========================================
+   5. Our Story Section
+   ========================================= */
+
+.story {
+  padding: clamp(70px, 9vw, 120px) 20px;
+  background: var(--color-surface);
+}
+
+.storyInner {
+  max-width: 850px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  text-align: center;
+}
+
+.storyText {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.storyText .desc {
+  font-size: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);
+}
+
+/* =========================================
+   6. Our Values Section
+   ========================================= */
+
+.values {
+  padding: clamp(70px, 9vw, 120px) 20px;
+}
+
+.valuesInner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.valuesHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+  margin-bottom: 48px;
+}
+
+.valuesGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.valueCard {
+  padding: 32px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.valueNumber {
+  font-size: var(--text-sm);
+  font-weight: var(--font-bold);
+  color: var(--color-yellow-dark);
+  letter-spacing: 0.08em;
+}
+
+.valueCard h3 {
+  margin: 0;
+  color: var(--color-foreground);
+  font-size: var(--text-xl);
+  font-weight: var(--font-bold);
+}
+
+.valueCard p {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: var(--text-base);
+  line-height: 1.7;
+}
+
+/* =========================================
+   7. Our Commitment Section
+   ========================================= */
+
+.commitment {
+  padding: clamp(70px, 9vw, 110px) 20px;
+  background: var(--color-foreground);
+}
+
+.commitmentInner {
+  max-width: 850px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 22px;
+}
+
+.commitment .sectionTitle {
+  color: var(--color-background);
+}
+
+.commitment .desc {
+  color: var(--color-background);
+  opacity: 0.85;
+  font-size: var(--text-lg);
+}
+
+/* =========================================
+   Responsive New Sections
+   ========================================= */
+
+@media (max-width: 768px) {
+  .valuesGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .valueCard {
+    padding: 24px;
+  }
+}
+
+@media (max-width: 540px) {
+  .valuesGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .valuesHeader {
+    margin-bottom: 32px;
   }
 }
 

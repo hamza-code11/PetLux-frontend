@@ -30,6 +30,23 @@ const DEFAULT_CONTENT: AboutContent = {
     title: "",
     members: [],
   },
+
+  story: {
+    eyebrow: "",
+    title: "",
+    description_one: "",
+    description_two: "",
+  },
+  values: {
+    eyebrow: "",
+    title: "",
+    items: [],
+  },
+  commitment: {
+    eyebrow: "",
+    title: "",
+    description: "",
+  },
   images: [],
 };
 
@@ -43,11 +60,53 @@ export default function AboutCmsForm() {
   const [imageFiles, setImageFiles] = useState<Record<number, File>>({});
   const [previews, setPreviews] = useState<Record<number, string>>({});
 
-  useEffect(() => {
-    if (data?.data?.content) {
-      setForm(data.data.content);
-    }
-  }, [data]);
+  
+useEffect(() => {
+  const content = data?.data?.content;
+
+  if (content) {
+    setForm({
+      ...DEFAULT_CONTENT,
+      ...content,
+
+      hero: {
+        ...DEFAULT_CONTENT.hero,
+        ...content.hero,
+      },
+
+      mission: {
+        ...DEFAULT_CONTENT.mission,
+        ...content.mission,
+      },
+
+      story: {
+        ...DEFAULT_CONTENT.story,
+        ...content.story,
+      },
+
+      values: {
+        ...DEFAULT_CONTENT.values,
+        ...content.values,
+        items: content.values?.items ?? [],
+      },
+
+      commitment: {
+        ...DEFAULT_CONTENT.commitment,
+        ...content.commitment,
+      },
+
+      team: {
+        ...DEFAULT_CONTENT.team,
+        ...content.team,
+        members: content.team?.members ?? [],
+      },
+
+      stats: content.stats ?? [],
+      images: content.images ?? [],
+    });
+  }
+}, [data]);
+
 
   useEffect(() => {
     const urls = Object.entries(imageFiles).map(([index, file]) => ({
@@ -90,6 +149,77 @@ export default function AboutCmsForm() {
       team: { ...prev.team, [field]: value },
     }));
   };
+
+
+  const updateStory = (
+    field: keyof AboutContent["story"],
+    value: string
+  ) => {
+    setForm((prev) => ({
+      ...prev,
+      story: { ...prev.story, [field]: value },
+    }));
+  };
+
+  const updateValuesSection = (
+    field: "eyebrow" | "title",
+    value: string
+  ) => {
+    setForm((prev) => ({
+      ...prev,
+      values: { ...prev.values, [field]: value },
+    }));
+  };
+
+  const updateValueItem = (
+    index: number,
+    field: "title" | "description",
+    value: string
+  ) => {
+    setForm((prev) => ({
+      ...prev,
+      values: {
+        ...prev.values,
+        items: prev.values.items.map((item, i) =>
+          i === index ? { ...item, [field]: value } : item
+        ),
+      },
+    }));
+  };
+
+  const addValueItem = () => {
+    setForm((prev) => ({
+      ...prev,
+      values: {
+        ...prev.values,
+        items: [
+          ...prev.values.items,
+          { title: "", description: "" },
+        ],
+      },
+    }));
+  };
+
+  const removeValueItem = (index: number) => {
+    setForm((prev) => ({
+      ...prev,
+      values: {
+        ...prev.values,
+        items: prev.values.items.filter((_, i) => i !== index),
+      },
+    }));
+  };
+
+  const updateCommitment = (
+    field: keyof AboutContent["commitment"],
+    value: string
+  ) => {
+    setForm((prev) => ({
+      ...prev,
+      commitment: { ...prev.commitment, [field]: value },
+    }));
+  };
+
 
   const updateStat = (
     index: number,
@@ -193,6 +323,49 @@ export default function AboutCmsForm() {
       "content[mission][button_link]",
       form.mission.button_link
     );
+
+
+    // OUR STORY
+    formData.append("content[story][eyebrow]", form.story.eyebrow);
+    formData.append("content[story][title]", form.story.title);
+    formData.append(
+      "content[story][description_one]",
+      form.story.description_one
+    );
+    formData.append(
+      "content[story][description_two]",
+      form.story.description_two
+    );
+
+    // OUR VALUES
+    formData.append("content[values][eyebrow]", form.values.eyebrow);
+    formData.append("content[values][title]", form.values.title);
+
+    form.values.items.forEach((item, index) => {
+      formData.append(
+        `content[values][items][${index}][title]`,
+        item.title
+      );
+      formData.append(
+        `content[values][items][${index}][description]`,
+        item.description
+      );
+    });
+
+    // OUR COMMITMENT
+    formData.append(
+      "content[commitment][eyebrow]",
+      form.commitment.eyebrow
+    );
+    formData.append(
+      "content[commitment][title]",
+      form.commitment.title
+    );
+    formData.append(
+      "content[commitment][description]",
+      form.commitment.description
+    );
+
 
     formData.append("content[team][eyebrow]", form.team.eyebrow);
     formData.append("content[team][title]", form.team.title);
@@ -422,6 +595,167 @@ export default function AboutCmsForm() {
           src={form.images.find((img) => img.key === "mission")?.src || ""}
         />
       </section>
+
+
+      {/* OUR STORY */}
+      <section className={styles.section}>
+        <h3 className={styles.sectionTitle}>Our Story Section</h3>
+
+        <div className={styles.fieldGroup}>
+          <label className={styles.label}>Eyebrow</label>
+          <input
+            className={styles.input}
+            value={form.story.eyebrow}
+            onChange={(e) => updateStory("eyebrow", e.target.value)}
+          />
+        </div>
+
+        <div className={styles.fieldGroup}>
+          <label className={styles.label}>Heading</label>
+          <input
+            className={styles.input}
+            value={form.story.title}
+            onChange={(e) => updateStory("title", e.target.value)}
+          />
+        </div>
+
+        <div className={styles.fieldGroup}>
+          <label className={styles.label}>First Paragraph</label>
+          <textarea
+            className={styles.textarea}
+            value={form.story.description_one}
+            onChange={(e) =>
+              updateStory("description_one", e.target.value)
+            }
+          />
+        </div>
+
+        <div className={styles.fieldGroup}>
+          <label className={styles.label}>Second Paragraph</label>
+          <textarea
+            className={styles.textarea}
+            value={form.story.description_two}
+            onChange={(e) =>
+              updateStory("description_two", e.target.value)
+            }
+          />
+        </div>
+      </section>
+
+      {/* OUR VALUES */}
+      <section className={styles.section}>
+        <div className={styles.sectionHeader}>
+          <h3 className={styles.sectionTitle}>Our Values Section</h3>
+
+          <button
+            type="button"
+            className={styles.addButton}
+            onClick={addValueItem}
+          >
+            + Add Value
+          </button>
+        </div>
+
+        <div className={styles.fieldGroup}>
+          <label className={styles.label}>Eyebrow</label>
+          <input
+            className={styles.input}
+            value={form.values.eyebrow}
+            onChange={(e) =>
+              updateValuesSection("eyebrow", e.target.value)
+            }
+          />
+        </div>
+
+        <div className={styles.fieldGroup}>
+          <label className={styles.label}>Heading</label>
+          <input
+            className={styles.input}
+            value={form.values.title}
+            onChange={(e) =>
+              updateValuesSection("title", e.target.value)
+            }
+          />
+        </div>
+
+        {form.values.items.map((item, index) => (
+          <div className={styles.itemCard} key={index}>
+            <div className={styles.itemHeader}>
+              <strong>Value {index + 1}</strong>
+
+              <button
+                type="button"
+                className={styles.removeButton}
+                onClick={() => removeValueItem(index)}
+              >
+                Remove
+              </button>
+            </div>
+
+            <div className={styles.fieldGroup}>
+              <label className={styles.label}>Title</label>
+              <input
+                className={styles.input}
+                value={item.title}
+                onChange={(e) =>
+                  updateValueItem(index, "title", e.target.value)
+                }
+              />
+            </div>
+
+            <div className={styles.fieldGroup}>
+              <label className={styles.label}>Description</label>
+              <textarea
+                className={styles.textarea}
+                value={item.description}
+                onChange={(e) =>
+                  updateValueItem(index, "description", e.target.value)
+                }
+              />
+            </div>
+          </div>
+        ))}
+      </section>
+
+      {/* OUR COMMITMENT */}
+      <section className={styles.section}>
+        <h3 className={styles.sectionTitle}>Our Commitment Section</h3>
+
+        <div className={styles.fieldGroup}>
+          <label className={styles.label}>Eyebrow</label>
+          <input
+            className={styles.input}
+            value={form.commitment.eyebrow}
+            onChange={(e) =>
+              updateCommitment("eyebrow", e.target.value)
+            }
+          />
+        </div>
+
+        <div className={styles.fieldGroup}>
+          <label className={styles.label}>Heading</label>
+          <input
+            className={styles.input}
+            value={form.commitment.title}
+            onChange={(e) =>
+              updateCommitment("title", e.target.value)
+            }
+          />
+        </div>
+
+        <div className={styles.fieldGroup}>
+          <label className={styles.label}>Description</label>
+          <textarea
+            className={styles.textarea}
+            value={form.commitment.description}
+            onChange={(e) =>
+              updateCommitment("description", e.target.value)
+            }
+          />
+        </div>
+      </section>
+
+
 
       {/* TEAM */}
       <section className={styles.section}>

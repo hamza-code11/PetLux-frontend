@@ -132,6 +132,86 @@ export default function About() {
         </div>
       </section>
 
+
+      {/* OUR STORY */}
+      {content.story?.title && (
+        <section className={styles.story}>
+          <div className={styles.storyInner}>
+            <span className={styles.eyebrow}>
+              {content.story.eyebrow}
+            </span>
+
+            <h2 className={styles.sectionTitle}>
+              {content.story.title}
+            </h2>
+
+            <div className={styles.storyText}>
+              {content.story.description_one && (
+                <p className={styles.desc}>
+                  {content.story.description_one}
+                </p>
+              )}
+
+              {content.story.description_two && (
+                <p className={styles.desc}>
+                  {content.story.description_two}
+                </p>
+              )}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* OUR VALUES */}
+      {content.values?.items?.length > 0 && (
+        <section className={styles.values}>
+          <div className={styles.valuesInner}>
+            <div className={styles.valuesHeader}>
+              <span className={styles.eyebrow}>
+                {content.values.eyebrow}
+              </span>
+
+              <h2 className={styles.sectionTitle}>
+                {content.values.title}
+              </h2>
+            </div>
+
+            <div className={styles.valuesGrid}>
+              {content.values.items.map((item, index) => (
+                <article className={styles.valueCard} key={index}>
+                  <span className={styles.valueNumber}>
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+
+                  <h3>{item.title}</h3>
+                  <p>{item.description}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* OUR COMMITMENT */}
+      {content.commitment?.title && (
+        <section className={styles.commitment}>
+          <div className={styles.commitmentInner}>
+            <span className={styles.eyebrow}>
+              {content.commitment.eyebrow}
+            </span>
+
+            <h2 className={styles.sectionTitle}>
+              {content.commitment.title}
+            </h2>
+
+            <p className={styles.desc}>
+              {content.commitment.description}
+            </p>
+          </div>
+        </section>
+      )}
+
+
       <section className={styles.team}>
         <div className={styles.teamHeader}>
           <span className={styles.eyebrow}>
