@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { useTheme } from "@/app/providers/ThemeProvider";
 import { useRouter } from "next/navigation";
 import { useRegister } from "@/hooks/useAuth";
 import { useToast } from "@/components/ui/Toast/ToastContext";
@@ -34,14 +35,15 @@ const benefits = [
 ];
 
 export default function RegisterForm() {
-  const router = useRouter(); // Router
+  const { theme } = useTheme();
+  const router = useRouter();
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
-  
+
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
@@ -74,13 +76,13 @@ export default function RegisterForm() {
         onSuccess: () => {
           toast.success("Registration successful! Welcome to Pawnectra.");
           // Redirect yahan handle karein
-          router.push('/'); 
+          router.push('/');
           router.refresh();
         },
         onError: (err: any) => {
           // Sirf ek dafa error toast show karein
           const message = err.response?.data?.message || "Registration failed. Please try again.";
-          
+
           // Agar Laravel validation error hai (e.g. email already taken)
           const errors = err.response?.data?.errors;
           if (errors) {
@@ -90,7 +92,7 @@ export default function RegisterForm() {
               return;
             }
           }
-          
+
           // Agar specific error nahi mila toh general message dikhayein
           toast.error(message);
         },
@@ -98,16 +100,20 @@ export default function RegisterForm() {
     );
   };
 
-  
+
   return (
     <div className={styles.container}>
       {/* Left Side: Form */}
       <div className={styles.formSide}>
         <div className={styles.formWrapper}>
           <div className={styles.logoWrapper}>
-            <Link href="/">
-              <Image src="/logo/logo.png" alt="Pawnectra Logo" width={120} height={40} className={styles.logoImage} priority />
-            </Link>
+            {/* <Link href="/">
+              <Image src={
+                theme === "dark"
+                  ? "/logo/logo-dark.png"
+                  : "/logo/logo-light.png"
+              } alt="Pawnectra Logo" width={120} height={40} className={styles.logoImage} priority />
+            </Link> */}
           </div>
 
           <h1 className={styles.title}>Create an Account</h1>

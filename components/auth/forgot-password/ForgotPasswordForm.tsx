@@ -2,12 +2,14 @@
 
 import { useState, useRef } from "react";
 import Link from "next/link";
-import Image from "next/image";
+// import Image from "next/image";
+// import { useTheme } from "@/app/providers/ThemeProvider";
 import { useForgotPassword, useVerifyOtp, useResetPassword } from "@/hooks/useAuth";
 import { useToast } from "@/components/ui/Toast/ToastContext"; 
 import styles from "./ForgotPasswordForm.module.css";
 
 export default function ForgotPasswordForm() {
+  // const { theme } = useTheme();
   const [step, setStep] = useState(1);
   const [email, setEmail] = useState("");
   const [otpArray, setOtpArray] = useState(["", "", "", "", "", ""]);
@@ -116,9 +118,13 @@ export default function ForgotPasswordForm() {
   return (
     <div className={styles.card}>
       <div className={styles.logoWrapper}>
-        <Link href="/">
-          <Image src="/logo/logo.png" alt="Pawnectra Logo" width={120} height={40} priority />
-        </Link>
+        {/* <Link href="/">
+          <Image  src={
+              theme === "dark"
+                ? "/logo/logo-dark.png"
+                : "/logo/logo-light.png"
+            } alt="Pawnectra Logo" width={120} height={40} priority />
+        </Link> */}
       </div>
 
       <h1 className={styles.title}>

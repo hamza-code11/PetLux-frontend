@@ -2,16 +2,18 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
+// import Image from "next/image";
+// import { useTheme } from "@/app/providers/ThemeProvider";
 import { useLogin } from "@/hooks/useAuth";
 import { useToast } from "@/components/ui/Toast/ToastContext";
 import styles from "./LoginForm.module.css";
 
 export default function LoginForm() {
+  // const { theme } = useTheme();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [rememberMe, setRememberMe] = useState(false);
-  const [showPassword, setShowPassword] = useState(false); // Eye icon state
+  const [showPassword, setShowPassword] = useState(false);
 
   const { toast } = useToast(); // Toast hook
   const { mutate: login, isPending } = useLogin();
@@ -37,9 +39,13 @@ export default function LoginForm() {
   return (
     <div className={styles.card}>
       <div className={styles.logoWrapper}>
-        <Link href="/">
-          <Image src="/logo/logo.png" alt="Pawnectra Logo" width={120} height={40} priority />
-        </Link>
+        {/* <Link href="/">
+          <Image src={
+            theme === "dark"
+              ? "/logo/logo-dark.png"
+              : "/logo/logo-light.png"
+          } alt="Pawnectra Logo" width={120} height={40} priority />
+        </Link> */}
       </div>
 
       <h1 className={styles.title}>Welcome Back</h1>
