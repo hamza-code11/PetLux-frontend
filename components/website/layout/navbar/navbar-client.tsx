@@ -241,12 +241,14 @@
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { Fragment, useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState } from "react";
+import { sortMenu } from "@/lib/sortMenu";
 import { useTheme } from "@/app/providers/ThemeProvider";
 import { useCurrentUser } from "@/hooks/useAuth";
 import { useMenu } from "@/hooks/useMenu";
-import { useCart } from "@/hooks/useCart"; // Naya import
-import { useWishlist } from "@/hooks/useWishlist"; // Naya import
+import { useCart } from "@/hooks/useCart";
+import { useWishlist } from "@/hooks/useWishlist";
+import { getImageUrl } from "@/lib/imageUrl";
 
 import type { MenuPetType } from "@/types/menu";
 import {
@@ -276,7 +278,7 @@ export default function NavbarClient() {
   const user = userData?.user;
 
   const { data: menuData, isLoading: isMenuLoading } = useMenu();
-  const menu = menuData || [];
+  const menu = useMemo(() => sortMenu(menuData || []), [menuData]);
 
   const isLoggedIn = mounted && !!user;
   const initials = user
@@ -288,6 +290,13 @@ export default function NavbarClient() {
   const [scrolled, setScrolled] = useState(false);
 
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const getPetImage = (p: any) => {
+  const raw = p.image_path || p.image_url;
+  if (!raw) return null;
+  const match = raw.match(/\/storage\/(.+)$/);
+  return getImageUrl(match ? match[1] : raw);
+};
 
   const clearTimer = () => {
     if (closeTimer.current) {
@@ -436,11 +445,29 @@ export default function NavbarClient() {
                             );
                           })}
                         </div>
-                        <Link href={petHref(p.slug)} className={styles.promo} onClick={closeAll}>
-                          <span className={styles.promoLabel}>Everything for your</span>
-                          <span className={styles.promoTitle}>{p.name}</span>
-                          <span className={styles.promoCta}>Shop all {p.name} &rarr;</span>
-                        </Link>
+                        {(() => {
+  const petImg = getPetImage(p);
+  return (
+    <Link href={petHref(p.slug)} className={styles.promo} onClick={closeAll}>
+      {petImg && (
+        <Image
+          src={petImg}
+          alt={p.name}
+          fill
+          unoptimized
+          sizes="300px"
+          className={styles.promoImage}
+        />
+      )}
+      <span className={styles.promoOverlay} aria-hidden="true" />
+      <span className={styles.promoContent}>
+        <span className={styles.promoLabel}>Everything for your</span>
+        <span className={styles.promoTitle}>{p.name}</span>
+        <span className={styles.promoCta}>Shop all {p.name} &rarr;</span>
+      </span>
+    </Link>
+  );
+})()}
                       </div>
                     </div>
                   )}

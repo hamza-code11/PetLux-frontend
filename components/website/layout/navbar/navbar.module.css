@@ -245,17 +245,48 @@
 }
 
 .promo {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
   min-height: 220px;
   padding: 28px;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  gap: 6px;
   background: var(--color-black);
   color: var(--color-white);
   border-radius: var(--radius-xl);
   text-decoration: none;
   transition: transform 0.25s ease;
+}
+
+.promoImage {
+  object-fit: cover;
+  z-index: -2;
+  transition: transform 0.4s ease;
+}
+
+.promo:hover .promoImage {
+  transform: scale(1.06);
+}
+
+/* Text readable rakhne ke liye neeche se dark gradient */
+.promoOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.78) 0%,
+    rgba(0, 0, 0, 0.35) 55%,
+    rgba(0, 0, 0, 0.1) 100%
+  );
+}
+
+.promoContent {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
 }
 
 .promo:hover {
