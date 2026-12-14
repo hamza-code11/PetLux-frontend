@@ -4,6 +4,7 @@ import { useRef, useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useGetPublicPetTypes } from "@/hooks/usePetTypes";
+import { getImageUrl, isLocalImage } from "@/lib/imageUrl";
 import styles from "./shop-by-pet.module.css";
 
 const VISIBLE_COUNT = 4;
@@ -16,6 +17,11 @@ export default function ShopByPet() {
   const scrollRef = useRef<HTMLDivElement | null>(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(false);
+
+  const getPetImage = (p: any) => {
+    const path = p.image_path || p.image_url;
+    return path ? getImageUrl(path) : null;
+  };
 
   const updateArrows = useCallback(() => {
     const el = scrollRef.current;
@@ -123,16 +129,19 @@ export default function ShopByPet() {
               <li key={p.id}>
                 <Link href={`/shop/${p.slug}`} className={styles.card}>
                   <div className={styles.media}>
-                    {p.image_url && (
-                      <Image
-                        src={p.image_url}
-                        alt={p.name}
-                        fill
-                        unoptimized
-                        sizes="(max-width: 400px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                        className={styles.image}
-                      />
-                    )}
+                    {(() => {
+                      const src = getPetImage(p);
+                      return src ? (
+                        <Image
+                          src={src}
+                          alt={p.name}
+                          fill
+                          sizes="(max-width: 400px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                          className={styles.image}
+                          unoptimized={isLocalImage(src)}
+                        />
+                      ) : null;
+                    })()}
                   </div>
                   <div className={styles.body}>
                     <div className={styles.info}>
@@ -148,30 +157,33 @@ export default function ShopByPet() {
           /* ---------- Carousel (>4 items) ---------- */
           <div className={styles.scrollWrap}>
             <ul className={`${styles.grid} ${styles.gridScroll}`} ref={scrollRef as any}>
-              {petTypes.map((p) => (
-                <li key={p.id} data-card className={styles.gridItem}>
-                  <Link href={`/shop/${p.slug}`} className={styles.card}>
-                    <div className={styles.media}>
-                      {p.image_url && (
-                        <Image
-                          src={p.image_url}
-                          alt={p.name}
-                          fill
-                          unoptimized
-                          sizes="(max-width: 400px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                          className={styles.image}
-                        />
-                      )}
-                    </div>
-                    <div className={styles.body}>
-                      <div className={styles.info}>
-                        <strong>{p.name}</strong>
+              {petTypes.map((p) => {
+                const src = getPetImage(p);
+                return (
+                  <li key={p.id}>
+                    <Link href={`/shop/${p.slug}`} className={styles.card}>
+                      <div className={styles.media}>
+                        {src && (
+                          <Image
+                            src={src}
+                            alt={p.name}
+                            fill
+                            sizes="(max-width: 400px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                            className={styles.image}
+                            unoptimized={isLocalImage(src)}
+                          />
+                        )}
                       </div>
-                      <span className={styles.arrow} aria-hidden="true">&rarr;</span>
-                    </div>
-                  </Link>
-                </li>
-              ))}
+                      <div className={styles.body}>
+                        <div className={styles.info}>
+                          <strong>{p.name}</strong>
+                        </div>
+                        <span className={styles.arrow} aria-hidden="true">&rarr;</span>
+                      </div>
+                    </Link>
+                  </li>
+                );
+              })}
             </ul>
           </div>
         )}
